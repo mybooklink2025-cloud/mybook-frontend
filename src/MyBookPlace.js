@@ -552,12 +552,25 @@ function MyBookPlace() {
           </button>
 
           <div style={{ position: "relative" }} ref={menuRef}>
-            <span
+            <button
+              type="button"
               onClick={() => setMenuVisible(!menuVisible)}
-              style={{ fontSize: "22px", cursor: "pointer", color: "#0d47a1" }}
+              aria-label="Abrir menú de configuración"
+              aria-expanded={menuVisible}
+              style={{
+                background: "none",
+                border: "none",
+                padding: 0,
+                fontSize: "22px",
+                cursor: "pointer",
+                color: "#0d47a1",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
               ⚙️
-            </span>
+            </button>
 
             {menuVisible && (
               <div
