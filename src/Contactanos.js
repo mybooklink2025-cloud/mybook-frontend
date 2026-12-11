@@ -333,6 +333,18 @@ function Contactanos() {
                 color: "#0d47a1",
               }}
             >
+              🛍️ MyBookPlace
+            </button>
+
+            <div style={{ position: "relative" }} ref={menuRef}>
+              <span
+                onClick={() => setMenuVisible(!menuVisible)}
+                style={{
+                  fontSize: "22px",
+                  cursor: "pointer",
+                  color: "#0d47a1",
+                }}	
+            >
               ⚙️
             </span>
 
