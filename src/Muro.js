@@ -554,13 +554,13 @@ function Muro() {
                   marginTop: "5px",
                 }}
               >
-                Un lugar para encontrar y ofrecer
+                ¡Nuestra red social!
               </span>
             </div>
 
             <input
               type="text"
-              placeholder="Buscar productos..."
+              placeholder="Hablalo guerro..."
               style={{
                 flex: 1,
                 maxWidth: "650px",
