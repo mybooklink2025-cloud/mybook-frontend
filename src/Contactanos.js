@@ -663,7 +663,7 @@ function Contactanos() {
             onClick={logoClick}
             style={{
               color: "white",
-              fontSize: "clamp(28px, 3vw, 42px)",
+              fontSize: "clamp(22px, 2.3vw, 30px)",
               lineHeight: 1.2,
               margin: "0 0 25px 0",
               fontWeight: "bold",
