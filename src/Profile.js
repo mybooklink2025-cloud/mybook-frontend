@@ -711,7 +711,7 @@ function Profile({ token }) {
             alignSelf: "flex-start",
             marginLeft: 0,
             position: "relative",
-            left: "calc(140px - max(0px, (100vw - 900px) / 2))",
+            left: "calc(155px - max(0px, (100vw - 900px) / 2))",
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-start",
