@@ -520,7 +520,7 @@ function Muro() {
               justifyContent: "space-between",
               gap: "20px",
               flexWrap: "wrap",
-              width: "calc(100% - 35px)",
+              width: "calc(100% - 8.75px)",
               boxSizing: "border-box",
               marginBottom: "25px",
               boxShadow: "0 4px 18px rgba(0,0,0,0.18)",
