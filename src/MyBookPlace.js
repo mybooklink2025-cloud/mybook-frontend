@@ -570,7 +570,7 @@ function MyBookPlace() {
               }}
             >
               ⚙️
-            </span>
+            </button>
 
             {menuVisible && (
               <div
@@ -612,10 +612,8 @@ function MyBookPlace() {
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/profile")}>Perfil</li>
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/contactanos")}>Contáctanos</li>
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/chat")}>Chat</li>
-
                   <li style={{ padding: "8px", cursor: "pointer" }}>Configuración</li>
                   <li style={{ padding: "8px", cursor: "pointer" }}>Ayuda</li>
-
                   <li
                     onClick={() => {
                       localStorage.removeItem("token");
@@ -637,14 +635,12 @@ function MyBookPlace() {
         </div>
       </div>
 
-      {/* Animación keyframes inyectada en el componente para evitar tocar el CSS global */}
       <style>
         {`@keyframes floatBook {
             0% { transform: translateY(0); }
             50% { transform: translateY(-6px); }
             100% { transform: translateY(0); }
-        }
-        `}
+        }`}
       </style>
 
       {/* 🔹 BARRA LATERAL — mismos accesos visuales del Muro */}
