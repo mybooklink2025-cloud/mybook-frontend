@@ -182,31 +182,30 @@ function Contactanos() {
           padding: "0 20px",
           boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
           zIndex: 1000,
-          overflow: "visible",
+          overflow: "visible", // para que el libro pueda moverse por encima
         }}
       >
-        {/* 🔹 Izquierda: LOGO M + texto extendido + libro animado */}
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            alignItems: "left",
-          }}
-        >
+
+        {/* 🔹 Izquierda: LOGO M + texto extendido (dentro del mismo fondo azul) */}
+        <div style={{ position: "relative", display: "flex", alignItems: "left" }}>
+
+          {/* Contenedor que mantiene el círculo exactamente igual por defecto, y se "extiende" sin cambiar la apariencia
+              interna de la M (la M siempre se coloca al borde izquierdo). */}
           <div
             ref={logoRef}
             onClick={logoClick}
-            onMouseEnter={activateLogo}
+            onMouseEnter={activateLogo} // cuando el mouse entra se activa (y deja expandido)
             style={{
               display: "flex",
               alignItems: "left",
               justifyContent: "flex-start",
               position: "relative",
+              // Layout del contenedor expandible: por defecto 40px (círculo). Cuando expanded=true, se vuelve más ancho
               width: expanded ? 140 : 40,
               height: 40,
               transition: "width 280ms ease, border-radius 280ms ease",
-              borderRadius: expanded ? 20 : "50%",
-              backgroundColor: "#0d47a1",
+              borderRadius: expanded ? 20 : "50%", // de círculo a 'pill' suave. Visualmente sigue igual en la parte izquierda
+              backgroundColor: "#0d47a1", // azul consistente
               color: "white",
               cursor: "pointer",
               overflow: "hidden",
@@ -233,6 +232,8 @@ function Contactanos() {
               </div>
             )}
 
+            {/* Texto "MyBook" — sólo visible cuando expanded === true. Lo centramos verticalmente
+                y usamos la misma familia de color/estilo para que parezca parte del logo. */}
             <div
               style={{
                 display: "flex",
@@ -248,13 +249,15 @@ function Contactanos() {
                 fontSize: 18,
                 opacity: expanded ? 1 : 0,
                 transition: "opacity 220ms ease",
-                pointerEvents: "none",
+                pointerEvents: "none", // para que todo el clic/hover esté en el círculo principal
               }}
             >
               MyBook
             </div>
           </div>
 
+          {/* LIBRO ANIMADO — aparece al activarse el logo (showBook true). Está fuera del contenedor del logo,
+              pero dentro de la barra, para que no interfiera con la estructura del contenido ni de la sidebar. */}
           {showBook && (
             <div
               ref={bookRef}
@@ -268,11 +271,10 @@ function Contactanos() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                transition:
-                  "left 420ms cubic-bezier(.2,.9,.2,1), top 420ms cubic-bezier(.2,.9,.2,1)",
+                transition: "left 420ms cubic-bezier(.2,.9,.2,1), top 420ms cubic-bezier(.2,.9,.2,1)",
                 zIndex: 1500,
-                filter:
-                  "drop-shadow(0 6px 18px rgba(63,140,255,0.25))",
+                // apariencia flotante + brillo
+                filter: "drop-shadow(0 6px 18px rgba(63,140,255,0.25))",
                 transform: "translateZ(0)",
               }}
             >
@@ -284,16 +286,18 @@ function Contactanos() {
                   height: "100%",
                   pointerEvents: "auto",
                   cursor: "pointer",
+                  // Le damos una ligera animación de flotación en Y además del escape
                   animation: "floatBook 1.6s ease-in-out infinite",
                 }}
               />
             </div>
           )}
+
         </div>
 
         <div></div>
 
-        {/* 🔹 Derecha */}
+        {/* 🔹 Derecha (sin cambios estructurales) */}
         <div
           style={{
             display: "flex",
@@ -324,6 +328,20 @@ function Contactanos() {
             👥 Mis Contactos
           </button>
 
+          <button
+            type="button"
+            onClick={() => navigate("/mybookplace")}
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: "#0d47a1",
+              fontWeight: "bold",
+            }}
+          >
+            🛍️ MyBookPlace
+          </button>
+
           <div style={{ position: "relative" }} ref={menuRef}>
             <span
               onClick={() => setMenuVisible(!menuVisible)}
@@ -332,18 +350,6 @@ function Contactanos() {
                 cursor: "pointer",
                 color: "#0d47a1",
               }}
-            >
-              🛍️ MyBookPlace
-            </button>
-
-            <div style={{ position: "relative" }} ref={menuRef}>
-              <span
-                onClick={() => setMenuVisible(!menuVisible)}
-                style={{
-                  fontSize: "22px",
-                  cursor: "pointer",
-                  color: "#0d47a1",
-                }}	
             >
               ⚙️
             </span>
@@ -369,86 +375,28 @@ function Contactanos() {
                     paddingBottom: "8px",
                   }}
                 >
-                  {profilePicture && (
-                    <img
-                      src={`${BASE_URL}/uploads/${profilePicture}`}
-                      alt="Usuario"
-                      style={{
-                        width: "50px",
-                        height: "50px",
-                        borderRadius: "50%",
-                        objectFit: "cover",
-                        display: "block",
-                        margin: "0 auto 8px",
-                      }}
-                    />
-                  )}
-
-                  <p
+                  <img
+                    src={fotoUsuario}
+                    alt="Usuario"
                     style={{
-                      fontSize: "14px",
-                      color: "#555",
-                      margin: 0,
+                      width: "50px",
+                      height: "50px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
                     }}
-                  >
-                    {currentEmail}
+                  />
+                  <p style={{ fontSize: "14px", color: "#555", marginBottom: "4px" }}>
+                    {nombreUsuario}
                   </p>
                 </div>
 
-                <ul
-                  style={{
-                    listStyle: "none",
-                    padding: 0,
-                    margin: 0,
-                  }}
-                >
-                  <li
-                    style={{
-                      padding: "8px",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => navigate("/profile")}
-                  >
-                    Perfil
-                  </li>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/profile")}>Perfil</li>
+                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/contactanos")}>Contáctanos</li>
+                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/chat")}>Chat</li>
 
-                  <li
-                    style={{
-                      padding: "8px",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => navigate("/contactanos")}
-                  >
-                    Contáctanos
-                  </li>
-
-                  <li
-                    style={{
-                      padding: "8px",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => navigate("/chat")}
-                  >
-                    Chat
-                  </li>
-
-                  <li
-                    style={{
-                      padding: "8px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Configuración
-                  </li>
-
-                  <li
-                    style={{
-                      padding: "8px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Ayuda
-                  </li>
+                  <li style={{ padding: "8px", cursor: "pointer" }}>Configuración</li>
+                  <li style={{ padding: "8px", cursor: "pointer" }}>Ayuda</li>
 
                   <li
                     onClick={() => {
@@ -471,12 +419,14 @@ function Contactanos() {
         </div>
       </div>
 
+      {/* Animación keyframes inyectada en el componente para evitar tocar el CSS global */}
       <style>
         {`@keyframes floatBook {
-          0% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-          100% { transform: translateY(0); }
-        }`}
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+        `}
       </style>
 
       {/* 🔹 BARRA LATERAL FIJA CON ICONOS */}
