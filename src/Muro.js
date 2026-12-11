@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Muro.css"; // dejo la importación por compatibilidad con estilos existentes
@@ -437,6 +438,7 @@ function Muro() {
             width: "65px",
             height: "100vh",
             background: "rgba(255, 255, 255, 0.2)",
+            backgroundImage: "radial-gradient(ellipse at 0% 35%, rgba(65, 150, 255, 0.32) 0%, rgba(65, 150, 255, 0.12) 35%, rgba(65, 150, 255, 0) 75%)",
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
             borderRight: "1px solid rgba(255, 255, 255, 0.3)",
