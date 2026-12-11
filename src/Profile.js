@@ -703,7 +703,13 @@ function Profile({ token }) {
           />
         )}
 
-        <form onSubmit={handleUpload} style={{ marginTop: "10px" }}>
+        <form
+          onSubmit={handleUpload}
+          style={{
+            marginTop: "10px",
+            transform: "translate(-60px, 15px)",
+          }}
+        >
           <input type="file" accept="image/*" onChange={handleFileChange} />
           <br />
           <button type="submit">Subir foto</button>
@@ -734,19 +740,6 @@ function Profile({ token }) {
 
         {/* Zona inferior */}
         <div className="profile-bottom" style={{ marginTop: "40px" }}>
-          <div className="contact-link">
-            <a
-              href="/contactanos"
-              style={{
-                color: "blue",
-                fontWeight: "bold",
-                textDecoration: "underline",
-              }}
-            >
-              Contáctanos
-            </a>
-          </div>
-
           <div className="social-links" style={{ textAlign: "center" }}>
             <h3>Síguenos en redes sociales</h3>
             <div className="social-icons">
