@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -579,11 +580,13 @@ function MyBookPlace() {
                   top: "35px",
                   right: 0,
                   backgroundColor: "white",
+                  color: "#263445",
                   borderRadius: "8px",
                   boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
                   width: "220px",
                   zIndex: 2000,
                   padding: "10px",
+                  boxSizing: "border-box",
                 }}
               >
                 <div
@@ -591,6 +594,7 @@ function MyBookPlace() {
                     textAlign: "center",
                     borderBottom: "1px solid #ddd",
                     paddingBottom: "8px",
+                    color: "#263445",
                   }}
                 >
                   <img
@@ -608,22 +612,105 @@ function MyBookPlace() {
                   </p>
                 </div>
 
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/profile")}>Perfil</li>
-                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/contactanos")}>Contáctanos</li>
-                  <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/chat")}>Chat</li>
-                  <li style={{ padding: "8px", cursor: "pointer" }}>Configuración</li>
-                  <li style={{ padding: "8px", cursor: "pointer" }}>Ayuda</li>
+                <ul
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: 0,
+                    color: "#263445",
+                    display: "block",
+                  }}
+                >
+                  <li
+                    style={{
+                      display: "block",
+                      padding: "10px 8px",
+                      cursor: "pointer",
+                      color: "#263445",
+                      fontSize: "14px",
+                      backgroundColor: "transparent",
+                    }}
+                    onClick={() => {
+                      setMenuVisible(false);
+                      navigate("/profile");
+                    }}
+                  >
+                    Perfil
+                  </li>
+
+                  <li
+                    style={{
+                      display: "block",
+                      padding: "10px 8px",
+                      cursor: "pointer",
+                      color: "#263445",
+                      fontSize: "14px",
+                      backgroundColor: "transparent",
+                    }}
+                    onClick={() => {
+                      setMenuVisible(false);
+                      navigate("/contactanos");
+                    }}
+                  >
+                    Contáctanos
+                  </li>
+
+                  <li
+                    style={{
+                      display: "block",
+                      padding: "10px 8px",
+                      cursor: "pointer",
+                      color: "#263445",
+                      fontSize: "14px",
+                      backgroundColor: "transparent",
+                    }}
+                    onClick={() => {
+                      setMenuVisible(false);
+                      navigate("/chat");
+                    }}
+                  >
+                    Chat
+                  </li>
+
+                  <li
+                    style={{
+                      display: "block",
+                      padding: "10px 8px",
+                      cursor: "pointer",
+                      color: "#263445",
+                      fontSize: "14px",
+                      backgroundColor: "transparent",
+                    }}
+                  >
+                    Configuración
+                  </li>
+
+                  <li
+                    style={{
+                      display: "block",
+                      padding: "10px 8px",
+                      cursor: "pointer",
+                      color: "#263445",
+                      fontSize: "14px",
+                      backgroundColor: "transparent",
+                    }}
+                  >
+                    Ayuda
+                  </li>
+
                   <li
                     onClick={() => {
                       localStorage.removeItem("token");
                       navigate("/");
                     }}
                     style={{
-                      padding: "8px",
+                      display: "block",
+                      padding: "10px 8px",
                       color: "red",
                       cursor: "pointer",
+                      fontSize: "14px",
                       borderTop: "1px solid #ddd",
+                      backgroundColor: "transparent",
                     }}
                   >
                     Salir
