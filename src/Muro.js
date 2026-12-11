@@ -508,7 +508,7 @@ function Muro() {
             marginLeft: "240px", // mantengo exactamente como estaba
           }}
         >
-          {/* 🔹 ENCABEZADO CENTRAL DE MYBOOK — diseño de MyBookPlace */}
+          {/* 🔹 ENCABEZADO CENTRAL DE MYBOOK — MISMAS DIMENSIONES QUE MYBOOKPLACE */}
           <header
             style={{
               background: "rgba(255,255,255,0.10)",
@@ -520,7 +520,7 @@ function Muro() {
               justifyContent: "space-between",
               gap: "20px",
               flexWrap: "wrap",
-              width: "calc(100% - 280px)",
+              width: "calc(100% - 140px)",
               boxSizing: "border-box",
               marginBottom: "25px",
               boxShadow: "0 4px 18px rgba(0,0,0,0.18)",
