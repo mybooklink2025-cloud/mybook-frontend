@@ -2,16 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Muro.css"; // dejo la importación por compatibilidad con estilos existentes
 
-// Archivo Muro.jsx — Cambios realizados:
-// - El logo "M" queda EXACTAMENTE igual por defecto (40x40, círculo azul, M blanca)
-// - Al pasar el cursor por el logo, el logo se "extiende" horizontalmente hacia la derecha
-//   para mostrar las letras "yBook" dentro del mismo fondo azul (texto blanco), quedando
-//   visualmente "junto" como MyBook dentro del área que antes era el círculo.
-// - El libro animado aparece EN LA BARRA (fuera del círculo) cuando el usuario activa el logo
-//   y permanece visible (no desaparece al quitar el cursor del logo). Al poner el cursor
-//   sobre el libro, el mismo "escapa" a otra posición aleatoria dentro de la barra superior.
-// - No se modifica la estructura del contenido principal ni de la barra lateral.
-
 function Muro() {
   const navigate = useNavigate();
 
@@ -29,9 +19,9 @@ function Muro() {
   const [menuVisible, setMenuVisible] = useState(false);
 
   // NUEVAS ESTADOS
-  const [expanded, setExpanded] = useState(false); // cuando true, el logo se extiende y muestra "MyBook" dentro
-  const [showBook, setShowBook] = useState(false); // si true, el libro está visible sobre la barra
-  const [bookPos, setBookPos] = useState({ left: 0, top: 0 }); // posición absoluta dentro de la barra
+  const [expanded, setExpanded] = useState(false);
+  const [showBook, setShowBook] = useState(false);
+  const [bookPos, setBookPos] = useState({ left: 0, top: 0 });
 
   const menuRef = useRef(null);
   const sidebarRef = useRef(null);
@@ -85,7 +75,7 @@ function Muro() {
     navigate("/muro");
   };
 
-  // 🔹 Cerrar menú y barra lateral si haces clic fuera (sin tocar otras cosas)
+  // Cerrar menú y barra lateral si haces clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -95,11 +85,12 @@ function Muro() {
         setSidebarVisible(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Cuando se activa la expansión (hover del logo), calculamos la posición inicial del libro.
+  // Activar expansión del logo y mostrar libro
   const activateLogo = () => {
     if (!topBarRef.current || !logoRef.current) {
       setExpanded(true);
@@ -110,58 +101,66 @@ function Muro() {
     const barRect = topBarRef.current.getBoundingClientRect();
     const logoRect = logoRef.current.getBoundingClientRect();
 
-    // Posición inicial: al lado derecho del área del logo, dentro de la barra
-    const left = logoRect.right - barRect.left + 12; // 12px de separación
-    const top = (barRect.height - 48) / 2; // centrar libro (asumiendo 48px altura libro)
+    const left = logoRect.right - barRect.left + 12;
+    const top = (barRect.height - 48) / 2;
 
     setExpanded(true);
     setShowBook(true);
     setBookPos({ left, top });
   };
 
-  // Función para mover el libro a una posición aleatoria dentro de la barra
+  // Mover el libro a una posición aleatoria
   const escapeBook = () => {
     if (!topBarRef.current || !bookRef.current || !logoRef.current) return;
+
     const barRect = topBarRef.current.getBoundingClientRect();
     const bookRect = bookRef.current.getBoundingClientRect();
     const logoRect = logoRef.current.getBoundingClientRect();
 
-    // áreas permitidas: desde (logo's right + 8px) hasta (barra width - book width - 12px)
     const minLeft = Math.max(logoRect.right - barRect.left + 8, 8);
     const maxLeft = Math.max(barRect.width - bookRect.width - 12, minLeft + 12);
 
     const randomLeft = Math.floor(Math.random() * (maxLeft - minLeft + 1)) + minLeft;
-
-    // Mantener top centrado verticalmente
     const top = (barRect.height - bookRect.height) / 2;
 
     setBookPos({ left: randomLeft, top });
   };
 
-  // Cuando el usuario coloca el cursor sobre el libro, lo hacemos "escapar" inmediatamente.
   const handleBookMouseEnter = () => {
     escapeBook();
   };
 
-  // También dejamos una pequeña animación continua de brillo (CSS inline en el elemento)
-
   return (
-    <div className="muro-page">
+    <div
+      className="muro-page"
+      style={{
+        position: "relative",
+        isolation: "isolate",
+        minHeight: "100vh",
+      }}
+    >
 
-      {/* 🌌 Fondo degradado (sin cambios) */}
+      {/* FONDO: ahora está en una capa real detrás del contenido */}
       <div
+        aria-hidden="true"
         style={{
           position: "fixed",
           top: 0,
           left: 0,
           width: "100vw",
           height: "100vh",
-          background: "radial-gradient(circle at 30% 20%, #0d1b3a 0%, #081326 50%, #01060f 100%)",
-          zIndex: -1,
+          background: `
+            radial-gradient(ellipse at 8% 18%, rgba(34, 101, 190, 0.48) 0%, transparent 38%),
+            radial-gradient(ellipse at 75% 28%, rgba(25, 75, 145, 0.38) 0%, transparent 42%),
+            radial-gradient(ellipse at 35% 85%, rgba(20, 90, 155, 0.32) 0%, transparent 45%),
+            radial-gradient(circle at 30% 20%, #0d1b3a 0%, #081326 50%, #01060f 100%)
+          `,
+          zIndex: 0,
+          pointerEvents: "none",
         }}
-      ></div>
+      />
 
-      {/* 🔵 BARRA SUPERIOR FIJA */}
+      {/* BARRA SUPERIOR FIJA */}
       <div
         ref={topBarRef}
         style={{
@@ -177,30 +176,27 @@ function Muro() {
           padding: "0 20px",
           boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
           zIndex: 1000,
-          overflow: "visible", // para que el libro pueda moverse por encima
+          overflow: "visible",
         }}
       >
 
-        {/* 🔹 Izquierda: LOGO M + texto extendido (dentro del mismo fondo azul) */}
+        {/* LOGO M + TEXTO */}
         <div style={{ position: "relative", display: "flex", alignItems: "left" }}>
 
-          {/* Contenedor que mantiene el círculo exactamente igual por defecto, y se "extiende" sin cambiar la apariencia
-              interna de la M (la M siempre se coloca al borde izquierdo). */}
           <div
             ref={logoRef}
             onClick={logoClick}
-            onMouseEnter={activateLogo} // cuando el mouse entra se activa (y deja expandido)
+            onMouseEnter={activateLogo}
             style={{
               display: "flex",
               alignItems: "left",
               justifyContent: "flex-start",
               position: "relative",
-              // Layout del contenedor expandible: por defecto 40px (círculo). Cuando expanded=true, se vuelve más ancho
               width: expanded ? 140 : 40,
               height: 40,
               transition: "width 280ms ease, border-radius 280ms ease",
-              borderRadius: expanded ? 20 : "50%", // de círculo a 'pill' suave. Visualmente sigue igual en la parte izquierda
-              backgroundColor: "#0d47a1", // azul consistente
+              borderRadius: expanded ? 20 : "50%",
+              backgroundColor: "#0d47a1",
               color: "white",
               cursor: "pointer",
               overflow: "hidden",
@@ -227,8 +223,6 @@ function Muro() {
               </div>
             )}
 
-            {/* Texto "MyBook" — sólo visible cuando expanded === true. Lo centramos verticalmente
-                y usamos la misma familia de color/estilo para que parezca parte del logo. */}
             <div
               style={{
                 display: "flex",
@@ -244,15 +238,14 @@ function Muro() {
                 fontSize: 18,
                 opacity: expanded ? 1 : 0,
                 transition: "opacity 220ms ease",
-                pointerEvents: "none", // para que todo el clic/hover esté en el círculo principal
+                pointerEvents: "none",
               }}
             >
               MyBook
             </div>
           </div>
 
-          {/* LIBRO ANIMADO — aparece al activarse el logo (showBook true). Está fuera del contenedor del logo,
-              pero dentro de la barra, para que no interfiera con la estructura del contenido ni de la sidebar. */}
+          {/* LIBRO ANIMADO */}
           {showBook && (
             <div
               ref={bookRef}
@@ -268,7 +261,6 @@ function Muro() {
                 justifyContent: "center",
                 transition: "left 420ms cubic-bezier(.2,.9,.2,1), top 420ms cubic-bezier(.2,.9,.2,1)",
                 zIndex: 1500,
-                // apariencia flotante + brillo
                 filter: "drop-shadow(0 6px 18px rgba(63,140,255,0.25))",
                 transform: "translateZ(0)",
               }}
@@ -281,7 +273,6 @@ function Muro() {
                   height: "100%",
                   pointerEvents: "auto",
                   cursor: "pointer",
-                  // Le damos una ligera animación de flotación en Y además del escape
                   animation: "floatBook 1.6s ease-in-out infinite",
                 }}
               />
@@ -292,7 +283,7 @@ function Muro() {
 
         <div></div>
 
-        {/* 🔹 Derecha (sin cambios estructurales) */}
+        {/* DERECHA */}
         <div
           style={{
             display: "flex",
@@ -389,7 +380,6 @@ function Muro() {
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/profile")}>Perfil</li>
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/contactanos")}>Contáctanos</li>
                   <li style={{ padding: "8px", cursor: "pointer" }} onClick={() => navigate("/chat")}>Chat</li>
-
                   <li style={{ padding: "8px", cursor: "pointer" }}>Configuración</li>
                   <li style={{ padding: "8px", cursor: "pointer" }}>Ayuda</li>
 
@@ -414,20 +404,25 @@ function Muro() {
         </div>
       </div>
 
-      {/* Animación keyframes inyectada en el componente para evitar tocar el CSS global */}
+      {/* ANIMACIÓN DEL LIBRO */}
       <style>
         {`@keyframes floatBook {
             0% { transform: translateY(0); }
             50% { transform: translateY(-6px); }
             100% { transform: translateY(0); }
-        }
-        `}
+        }`}
       </style>
 
-      {/* 🔹 Contenido principal (mantenido como estaba) */}
-      <div style={{ marginTop: "80px" }}>
+      {/* CONTENIDO PRINCIPAL */}
+      <div
+        style={{
+          marginTop: "80px",
+          position: "relative",
+          zIndex: 1,
+        }}
+      >
 
-        {/* 🔹 BARRA LATERAL */}
+        {/* BARRA IZQUIERDA DE ICONOS */}
         <div
           ref={sidebarRef}
           style={{
@@ -436,13 +431,16 @@ function Muro() {
             left: 0,
             width: "65px",
             height: "calc(100vh - 60px)",
-            background: "linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08))",
-            backdropFilter: "blur(18px) saturate(150%)",
-            WebkitBackdropFilter: "blur(18px) saturate(150%)",
+
+            // Efecto de vidrio esmerilado
+            background: "rgba(220, 235, 255, 0.13)",
+            backdropFilter: "blur(22px) saturate(180%)",
+            WebkitBackdropFilter: "blur(22px) saturate(180%)",
+
             borderRight: "1px solid rgba(255,255,255,0.35)",
-            borderTop: "1px solid rgba(255,255,255,0.15)",
-            borderRadius: "0 14px 14px 0",
-            boxShadow: "4px 0 20px rgba(0,0,0,0.15), inset -1px 0 8px rgba(255,255,255,0.08)",
+            borderTop: "1px solid rgba(255,255,255,0.18)",
+            boxShadow: "4px 0 25px rgba(0,0,0,0.22), inset -1px 0 10px rgba(255,255,255,0.12)",
+
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -497,7 +495,7 @@ function Muro() {
           ))}
         </div>
 
-        {/* 🧱 CONTENIDO CENTRAL */}
+        {/* CONTENIDO CENTRAL */}
         <div
           className="main-content"
           style={{
@@ -507,7 +505,7 @@ function Muro() {
             justifyContent: "flex-start",
             width: "100%",
             textAlign: "center",
-            marginLeft: "240px", // mantengo exactamente como estaba
+            marginLeft: "240px",
           }}
         >
           <h1>
@@ -521,7 +519,7 @@ function Muro() {
 
           <h2>🌎 Muro general</h2>
 
-          {/* Nueva publicación */}
+          {/* NUEVA PUBLICACIÓN */}
           <form onSubmit={handlePublicar} className="post-box">
             <textarea
               value={nuevoPost}
@@ -533,7 +531,7 @@ function Muro() {
             <button type="submit">Publicar</button>
           </form>
 
-          {/* Lista de publicaciones */}
+          {/* LISTA DE PUBLICACIONES */}
           <div className="posts-list">
             {publicaciones.map((post) => (
               <div key={post.id} className="post">
@@ -546,7 +544,7 @@ function Muro() {
             ))}
           </div>
 
-          {/* Redes sociales */}
+          {/* REDES SOCIALES */}
           <div className="social-footer">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
