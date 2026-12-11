@@ -584,7 +584,7 @@ function Muro() {
             <textarea
               value={nuevoPost}
               onChange={(e) => setNuevoPost(e.target.value)}
-              placeholder="¿Qué estás pensando?"
+              placeholder="¿Hoy que pues?"
               rows={3}
               cols={60}
             />
