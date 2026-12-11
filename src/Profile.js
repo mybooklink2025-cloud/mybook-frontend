@@ -19,7 +19,7 @@ function Profile({ token }) {
 
   const menuRef = useRef(null);
 
-  // 👉 NUEVOS ESTADOS para la barra lateral
+  // 👉 ESTADOS para la barra lateral
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const sidebarRef = useRef(null);
 
@@ -87,18 +87,17 @@ function Profile({ token }) {
     navigate(tokenStored ? "/muro" : "/");
   };
 
-  const handleCerrarSesion = () => {
-    localStorage.removeItem("token");
-    navigate("/");
-  };
+  const handlePost = (e) => {
+    e.preventDefault();
 
-  const handlePost = () => {
     if (!postText.trim()) return;
+
     const newPost = {
       autor: email.split("@")[0],
       texto: postText,
       foto: profilePicture,
     };
+
     setPosts((prev) => [newPost, ...prev]);
     setPostText("");
   };
@@ -491,7 +490,8 @@ function Profile({ token }) {
           width: "65px",
           height: "100vh",
           background: "rgba(255, 255, 255, 0.2)",
-          backgroundImage: "linear-gradient(to right, rgba(220, 235, 255, 0.55) 0%, rgba(190, 210, 235, 0.32) 20%, rgba(120, 150, 185, 0.12) 55%, rgba(30, 45, 65, 0) 100%)",
+          backgroundImage:
+            "linear-gradient(to right, rgba(220, 235, 255, 0.55) 0%, rgba(190, 210, 235, 0.32) 20%, rgba(120, 150, 185, 0.12) 55%, rgba(30, 45, 65, 0) 100%)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           borderRight: "1px solid rgba(255, 255, 255, 0.3)",
@@ -573,7 +573,7 @@ function Profile({ token }) {
         ))}
       </div>
 
-      {/* 🔹 ENCABEZADO CENTRAL DEL PERFIL — MISMO DISEÑO QUE MYBOOKPLACE Y MURO */}
+      {/* 🔹 RECTÁNGULO CENTRAL DEL PERFIL: TÍTULO A LA IZQUIERDA Y PUBLICACIÓN A LA DERECHA */}
       <header
         style={{
           background: "rgba(255,255,255,0.10)",
@@ -583,7 +583,7 @@ function Profile({ token }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "20px",
+          gap: "30px",
           flexWrap: "wrap",
           width: "calc(100% - 140px)",
           boxSizing: "border-box",
@@ -594,6 +594,7 @@ function Profile({ token }) {
           WebkitBackdropFilter: "blur(12px)",
         }}
       >
+        {/* LADO IZQUIERDO: MYBOOK / MI PERFIL */}
         <div
           style={{
             display: "flex",
@@ -625,23 +626,61 @@ function Profile({ token }) {
           </span>
         </div>
 
-        <input
-          type="text"
-          placeholder="Buscar..."
+        {/* LADO DERECHO: BARRA DE PUBLICACIÓN Y BOTÓN PUBLICAR */}
+        <form
+          onSubmit={handlePost}
           style={{
-            flex: 1,
-            maxWidth: "650px",
-            minWidth: "220px",
-            padding: "13px 18px",
-            borderRadius: "8px",
-            border: "1px solid rgba(255,255,255,0.25)",
-            outline: "none",
-            fontSize: "15px",
+            flex: "1 1 58%",
+            minWidth: "280px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "stretch",
+            gap: "12px",
+            padding: "20px",
             boxSizing: "border-box",
-            backgroundColor: "rgba(255,255,255,0.96)",
-            color: "#263445",
+            backgroundColor: "rgba(255,255,255,0.08)",
+            border: "1px solid rgba(255,255,255,0.16)",
+            borderRadius: "14px",
           }}
-        />
+        >
+          <textarea
+            placeholder="Escribe tu publicación..."
+            value={postText}
+            onChange={(e) => setPostText(e.target.value)}
+            rows={4}
+            style={{
+              width: "100%",
+              padding: "13px 18px",
+              borderRadius: "8px",
+              border: "1px solid rgba(255,255,255,0.25)",
+              outline: "none",
+              fontSize: "15px",
+              boxSizing: "border-box",
+              backgroundColor: "rgba(255,255,255,0.96)",
+              color: "#263445",
+              resize: "vertical",
+              fontFamily: "inherit",
+            }}
+          />
+
+          <button
+            type="submit"
+            style={{
+              alignSelf: "flex-start",
+              padding: "12px 30px",
+              border: "none",
+              borderRadius: "8px",
+              background: "linear-gradient(135deg, #1976d2, #42a5f5)",
+              color: "white",
+              fontSize: "16px",
+              fontWeight: "bold",
+              cursor: "pointer",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+            }}
+          >
+            Publicar
+          </button>
+        </form>
       </header>
 
       {/* 🔹 CONTENIDO DEL PERFIL */}
@@ -672,24 +711,8 @@ function Profile({ token }) {
 
         <p style={{ color: "blue" }}>{message}</p>
 
-        <div style={{ marginTop: "10px" }}>
-          <button onClick={() => navigate("/chat")} className="btn-green">
-            Ir al Chat
-          </button>
-          <button onClick={handleCerrarSesion} className="btn-green">
-            Cerrar sesión
-          </button>
-        </div>
-
-        {/* Caja de post centrada */}
+        {/* PUBLICACIONES */}
         <div className="post-container" style={{ marginTop: "30px" }}>
-          <textarea
-            placeholder="Escribe tu publicación..."
-            value={postText}
-            onChange={(e) => setPostText(e.target.value)}
-          />
-          <button onClick={handlePost}>Publicar</button>
-
           <div className="posts-list">
             {posts.map((p, index) => (
               <div key={index} className="post">
