@@ -703,12 +703,15 @@ function Profile({ token }) {
           />
         )}
 
+        {/* OPCIONES PARA SUBIR FOTO: ALINEADAS CON EL BORDE IZQUIERDO DEL RECTÁNGULO */}
         <form
           onSubmit={handleUpload}
           style={{
             marginTop: "25px",
             alignSelf: "flex-start",
-            marginLeft: "calc(50% - 450px + 140px)",
+            marginLeft: 0,
+            position: "relative",
+            left: "calc(140px - max(0px, (100vw - 900px) / 2))",
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-start",
