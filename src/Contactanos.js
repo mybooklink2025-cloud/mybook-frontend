@@ -167,7 +167,16 @@ function Contactanos() {
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "70px", marginLeft: "80px" }}>
+    <div
+      style={{
+        textAlign: "center",
+        marginTop: "70px",
+        marginLeft: "80px",
+        padding: "20px",
+        boxSizing: "border-box",
+        minHeight: "calc(100vh - 70px)",
+      }}
+    >
       {/* 🌌 Fondo degradado sin polígonos */}
       <div
         style={{
@@ -349,7 +358,7 @@ function Contactanos() {
             🛍️ MyBookPlace
           </button>
 
-          {/* ⚙️ MENÚ DE CONFIGURACIÓN CORREGIDO */}
+          {/* ⚙️ MENÚ DE CONFIGURACIÓN */}
           <div style={{ position: "relative" }} ref={menuRef}>
             <button
               type="button"
@@ -617,81 +626,203 @@ function Contactanos() {
         ))}
       </div>
 
-      {/* 📨 CONTENIDO PRINCIPAL */}
-      <h1>
-        <span
-          onClick={logoClick}
-          style={{
-            color: "white",
-            textDecoration: "none",
-            cursor: "pointer",
-          }}
-        >
-          MyBook - Contáctanos
-        </span>
-      </h1>
-
-      <form
-        onSubmit={handleSubmit}
+      {/* 📨 RECTÁNGULO PRINCIPAL: TÍTULO A LA IZQUIERDA Y FORMULARIO A LA DERECHA */}
+      <div
         style={{
-          display: "inline-block",
+          width: "100%",
+          maxWidth: "1150px",
+          minHeight: "390px",
+          margin: "35px auto 30px",
+          padding: "35px 40px",
+          boxSizing: "border-box",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "40px",
+          background:
+            "linear-gradient(135deg, rgba(20, 48, 86, 0.94), rgba(5, 17, 38, 0.94))",
+          border: "1px solid rgba(173, 216, 255, 0.35)",
+          borderRadius: "18px",
+          boxShadow: "0 12px 35px rgba(0, 0, 0, 0.35)",
           textAlign: "left",
-          color: "white",
         }}
       >
-        <label>Nombre:</label>
-        <br />
-        <input
-          type="text"
-          value={nombre}
-          onChange={(e) => setNombre(e.target.value)}
-          required
-        />
-        <br />
-        <br />
-
-        <label>Correo:</label>
-        <br />
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <br />
-        <br />
-
-        <label>Mensaje:</label>
-        <br />
-        <textarea
-          value={mensaje}
-          onChange={(e) => setMensaje(e.target.value)}
-          rows={4}
-          cols={30}
-          required
-        />
-        <br />
-        <br />
-
-        <button type="submit">Enviar</button>
-      </form>
-
-      <p style={{ color: "lightblue", marginTop: "10px" }}>{status}</p>
-
-      {/* Enlace directo a WhatsApp */}
-      <p style={{ marginTop: "20px" }}>
-        <a
-          href="https://wa.me/573233694655"
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* LADO IZQUIERDO */}
+        <div
           style={{
-            color: "lightblue",
-            textDecoration: "underline",
+            flex: "1 1 42%",
+            minWidth: "230px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "center",
+            padding: "15px 10px",
           }}
         >
-          Escríbenos por WhatsApp 📱
-        </a>
-      </p>
+          <h1
+            onClick={logoClick}
+            style={{
+              color: "white",
+              fontSize: "clamp(28px, 3vw, 42px)",
+              lineHeight: 1.2,
+              margin: "0 0 25px 0",
+              fontWeight: "bold",
+              cursor: "pointer",
+            }}
+          >
+            MyBook - Contáctanos
+          </h1>
+
+          <a
+            href="https://wa.me/573233694655"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: "#8ed8ff",
+              fontSize: "17px",
+              textDecoration: "underline",
+              fontWeight: "500",
+            }}
+          >
+            Escríbenos por WhatsApp 📱
+          </a>
+        </div>
+
+        {/* LADO DERECHO: FORMULARIO */}
+        <div
+          style={{
+            flex: "1 1 58%",
+            minWidth: "280px",
+            padding: "25px",
+            boxSizing: "border-box",
+            backgroundColor: "rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgba(255, 255, 255, 0.16)",
+            borderRadius: "14px",
+          }}
+        >
+          <form
+            onSubmit={handleSubmit}
+            style={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+              textAlign: "left",
+              color: "white",
+            }}
+          >
+            <label
+              htmlFor="contacto-nombre"
+              style={{ color: "white", fontWeight: "600" }}
+            >
+              Nombre:
+            </label>
+
+            <input
+              id="contacto-nombre"
+              type="text"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              required
+              style={{
+                width: "100%",
+                padding: "12px",
+                boxSizing: "border-box",
+                border: "1px solid rgba(255,255,255,0.35)",
+                borderRadius: "7px",
+                backgroundColor: "rgba(255,255,255,0.95)",
+                color: "#17243a",
+                fontSize: "15px",
+                outline: "none",
+              }}
+            />
+
+            <label
+              htmlFor="contacto-email"
+              style={{ color: "white", fontWeight: "600" }}
+            >
+              Correo:
+            </label>
+
+            <input
+              id="contacto-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              style={{
+                width: "100%",
+                padding: "12px",
+                boxSizing: "border-box",
+                border: "1px solid rgba(255,255,255,0.35)",
+                borderRadius: "7px",
+                backgroundColor: "rgba(255,255,255,0.95)",
+                color: "#17243a",
+                fontSize: "15px",
+                outline: "none",
+              }}
+            />
+
+            <label
+              htmlFor="contacto-mensaje"
+              style={{ color: "white", fontWeight: "600" }}
+            >
+              Mensaje:
+            </label>
+
+            <textarea
+              id="contacto-mensaje"
+              value={mensaje}
+              onChange={(e) => setMensaje(e.target.value)}
+              rows={5}
+              required
+              style={{
+                width: "100%",
+                padding: "12px",
+                boxSizing: "border-box",
+                border: "1px solid rgba(255,255,255,0.35)",
+                borderRadius: "7px",
+                backgroundColor: "rgba(255,255,255,0.95)",
+                color: "#17243a",
+                fontSize: "15px",
+                resize: "vertical",
+                outline: "none",
+                fontFamily: "inherit",
+              }}
+            />
+
+            <button
+              type="submit"
+              style={{
+                alignSelf: "flex-start",
+                marginTop: "8px",
+                padding: "12px 30px",
+                border: "none",
+                borderRadius: "8px",
+                background: "linear-gradient(135deg, #1976d2, #42a5f5)",
+                color: "white",
+                fontSize: "16px",
+                fontWeight: "bold",
+                cursor: "pointer",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+              }}
+            >
+              Enviar
+            </button>
+
+            <p
+              style={{
+                color: "lightblue",
+                margin: "5px 0 0",
+                minHeight: "22px",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {status}
+            </p>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
