@@ -508,14 +508,74 @@ function Muro() {
             marginLeft: "240px", // mantengo exactamente como estaba
           }}
         >
-          <h1>
-            <span
-              onClick={logoClick}
-              style={{ color: "blue", textDecoration: "none", cursor: "pointer" }}
+          {/* 🔹 ENCABEZADO CENTRAL DE MYBOOK — diseño de MyBookPlace */}
+          <header
+            style={{
+              background: "rgba(255,255,255,0.10)",
+              border: "1px solid rgba(255,255,255,0.18)",
+              borderRadius: "13px",
+              padding: "22px 25px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "20px",
+              flexWrap: "wrap",
+              width: "calc(100% - 280px)",
+              boxSizing: "border-box",
+              marginBottom: "25px",
+              boxShadow: "0 4px 18px rgba(0,0,0,0.18)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                minWidth: "190px",
+                textAlign: "left",
+              }}
             >
-              MyBook
-            </span>
-          </h1>
+              <h1
+                style={{
+                  fontSize: "25px",
+                  fontWeight: "bold",
+                  color: "#ffffff",
+                  margin: 0,
+                }}
+              >
+                MyBook
+              </h1>
+
+              <span
+                style={{
+                  fontSize: "12px",
+                  color: "#b8cce8",
+                  marginTop: "5px",
+                }}
+              >
+                Un lugar para encontrar y ofrecer
+              </span>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Buscar productos..."
+              style={{
+                flex: 1,
+                maxWidth: "650px",
+                minWidth: "220px",
+                padding: "13px 18px",
+                borderRadius: "8px",
+                border: "1px solid rgba(255,255,255,0.25)",
+                outline: "none",
+                fontSize: "15px",
+                boxSizing: "border-box",
+                backgroundColor: "rgba(255,255,255,0.96)",
+                color: "#263445",
+              }}
+            />
+          </header>
 
           <h2>🌎 Muro general</h2>
 
