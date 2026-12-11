@@ -476,6 +476,7 @@ function Contactanos() {
           width: "65px",
           height: "100vh",
           background: "rgba(255, 255, 255, 0.2)",
+          backgroundImage: "linear-gradient(to right, rgba(220, 235, 255, 0.55) 0%, rgba(190, 210, 235, 0.32) 20%, rgba(120, 150, 185, 0.12) 55%, rgba(30, 45, 65, 0) 100%)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           borderRight: "1px solid rgba(255, 255, 255, 0.3)",
