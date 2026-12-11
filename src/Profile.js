@@ -706,8 +706,12 @@ function Profile({ token }) {
         <form
           onSubmit={handleUpload}
           style={{
-            marginTop: "10px",
-            transform: "translate(-60px, 15px)",
+            marginTop: "25px",
+            alignSelf: "flex-start",
+            marginLeft: "calc(50% - 450px + 140px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
           }}
         >
           <input type="file" accept="image/*" onChange={handleFileChange} />
