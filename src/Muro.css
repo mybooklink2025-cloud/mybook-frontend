@@ -1,3 +1,4 @@
+
 .muro-page {
   display: flex;
 }
@@ -9,9 +10,11 @@
   top: 0;
   left: 0;
   height: 100vh;
-  background-color: #f0f0f0;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 20px;
-  border-right: 1px solid #ddd;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -40,7 +43,7 @@
 
 /* Contenido principal desplazable */
 .main-content {
-  margin-left: 220px; /* deja espacio para la sidebar */
+  margin-left: 220px;
   padding: 20px;
   width: calc(100% - 220px);
 }
