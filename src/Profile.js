@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
@@ -572,26 +573,88 @@ function Profile({ token }) {
         ))}
       </div>
 
+      {/* 🔹 ENCABEZADO CENTRAL DEL PERFIL — MISMO DISEÑO QUE MYBOOKPLACE Y MURO */}
+      <header
+        style={{
+          background: "rgba(255,255,255,0.10)",
+          border: "1px solid rgba(255,255,255,0.18)",
+          borderRadius: "13px",
+          padding: "22px 25px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "20px",
+          flexWrap: "wrap",
+          width: "calc(100% - 140px)",
+          boxSizing: "border-box",
+          marginBottom: "25px",
+          marginLeft: "140px",
+          boxShadow: "0 4px 18px rgba(0,0,0,0.18)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: "190px",
+            textAlign: "left",
+          }}
+        >
+          <h1
+            style={{
+              fontSize: "25px",
+              fontWeight: "bold",
+              color: "#ffffff",
+              margin: 0,
+            }}
+          >
+            MyBook
+          </h1>
+
+          <span
+            style={{
+              fontSize: "25px",
+              fontWeight: "bold",
+              color: "#ffffff",
+              marginTop: "5px",
+            }}
+          >
+            Mi Perfil
+          </span>
+        </div>
+
+        <input
+          type="text"
+          placeholder="Buscar..."
+          style={{
+            flex: 1,
+            maxWidth: "650px",
+            minWidth: "220px",
+            padding: "13px 18px",
+            borderRadius: "8px",
+            border: "1px solid rgba(255,255,255,0.25)",
+            outline: "none",
+            fontSize: "15px",
+            boxSizing: "border-box",
+            backgroundColor: "rgba(255,255,255,0.96)",
+            color: "#263445",
+          }}
+        />
+      </header>
+
       {/* 🔹 CONTENIDO DEL PERFIL */}
       <div
         style={{
           width: "100%",
           maxWidth: "900px",
-          marginTop: "40px",
+          marginTop: "15px",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
         }}
       >
-        <div className="profile-top-center" style={{ textAlign: "center" }}>
-          <h1>
-            <span onClick={logoClick} className="profile-logo">
-              MyBook
-            </span>
-          </h1>
-          <h2 style={{ color: "blue" }}>Mi perfil</h2>
-        </div>
-
         {profilePicture && (
           <img
             src={`${BASE_URL}/uploads/${profilePicture}`}
